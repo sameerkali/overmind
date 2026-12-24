@@ -21,6 +21,9 @@ entries here cover the SDK surface.
 
 ### Fixed
 
+- `normalize_messages` records a LangChain 0.3 message's text. Its `text` is a method there, so
+  the bound method was recorded in place of the message.
+
 - `overmind dataset upload --wait` refuses a redirect instead of sending the API key on to
   another host.
 

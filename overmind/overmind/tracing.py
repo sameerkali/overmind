@@ -214,7 +214,8 @@ def normalize_messages(messages: Any) -> list[dict[str, Any]]:
             tool_call_id = message.get("tool_call_id")
         else:
             role = str(getattr(message, "role", None) or getattr(message, "type", None) or "user")
-            content = getattr(message, "text", None) or getattr(message, "content", None)
+            text = getattr(message, "text", None)
+            content = text if isinstance(text, str) and text else getattr(message, "content", None)
             tool_calls = getattr(message, "tool_calls", None)
             tool_call_id = getattr(message, "tool_call_id", None)
         entry: dict[str, Any] = {"role": _MESSAGE_ROLE_MAP.get(role, role), "content": _message_text(content)}

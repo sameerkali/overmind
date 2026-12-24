@@ -175,3 +175,17 @@ def test_messages_keep_tool_call_identity_and_arguments(object_form):
     [result] = normalize_messages([message])
     assert result["tool_calls"] == calls
     assert result["content"] == "Looking up"
+
+
+def test_messages_read_content_when_text_is_a_method():
+    """LangChain 0.3 messages expose ``text()`` as a method, not a string."""
+
+    class _Message:
+        type = "human"
+        content = "What is the refund window?"
+
+        def text(self) -> str:
+            return self.content
+
+    [result] = normalize_messages([_Message()])
+    assert result == {"role": "user", "content": "What is the refund window?"}
